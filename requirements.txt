@@ -1,0 +1,7 @@
+pandas
+sqlalchemy
+psycopg2-binary
+httpx
+numpy
+python-dotenv
+tqdm  # Для прогресс-бара

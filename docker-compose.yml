@@ -1,0 +1,107 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+    restart: unless-stopped
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_ORIGINS=*  
+    env_file:
+      - docker-compose.env
+    networks:
+      - recommender-net
+  
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: recommender_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=C"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    env_file:
+      - docker-compose.env
+    networks:
+      - recommender-net
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - ollama
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - DATABASE_URL=postgresql://user:password@postgres:5432/recommender_db
+    volumes:
+      - ./backend:/app
+    networks:
+      - recommender-net
+
+  data-loader:
+    build: ./backend
+    depends_on:
+      - postgres
+      - ollama
+    volumes:
+      - ./backend:/app
+      - ./data:/app/data  
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - DATABASE_URL=postgresql://user:password@postgres:5432/recommender_db
+    command: python data_loader.py
+    networks:
+      - recommender-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+    volumes:  
+      - ./frontend:/app  
+    networks:
+      - recommender-net
+
+  backend_lab3:
+    build: ./backend_lab3
+    ports:
+      - "8001:8000"  
+    depends_on:
+      - ollama  
+      - postgres
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - DATABASE_URL=postgresql+asyncpg://user:password@postgres:5432/recommender_db
+      - DIALOG_MODEL=llama3.1:8b
+      - EMBEDDING_MODEL=nomic-embed-text  
+      - EMBEDDING_TYPE=combined  
+    volumes:
+      - ./backend_lab3:/app
+    networks:
+      - recommender-net
+
+  frontend_lab3:
+    build: ./frontend_lab3
+    ports:
+      - "8502:8501"  
+    depends_on:
+      - backend_lab3  
+    volumes:
+      - ./frontend_lab3:/app
+    networks:
+      - recommender-net
+    
+networks:
+  recommender-net:
+    driver: bridge
+

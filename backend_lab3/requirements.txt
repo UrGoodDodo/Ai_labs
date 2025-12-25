@@ -1,0 +1,11 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+httpx==0.27.0
+jinja2==3.1.4
+python-dotenv==1.0.1
+asyncpg==0.29.0          # ← Асинхронный драйвер для PostgreSQL
+sqlalchemy[asyncio]==2.0.31  # ← SQLAlchemy с поддержкой asyncio
+pgvector==0.2.5          # ← Для работы с векторами
+numpy==1.26.4
+pandas==2.2.1
+tenacity==8.2.3

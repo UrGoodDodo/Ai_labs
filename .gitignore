@@ -1,0 +1,115 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*/venv/
+*/.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+.mypy_cache/
+.hypothesis/
+.pytest_cache/
+
+# ========================
+# Environment variables
+# ========================
+.env
+.env.local
+.env.*.local
+*.env
+.env.example  # Исключаем даже примеры с секретами!
+*/.env
+*/python.env
+*/.streamlit/secrets.toml
+*/secrets.toml
+docker-compose.env
+
+# ========================
+# Docker
+# ========================
+.dockerignore
+docker-compose.override.yml
+!docker-compose.yml
+*/Dockerfile  # Все Dockerfile НЕ игнорируются
+!*/requirements.txt  # Все requirements.txt НЕ игнорируются
+
+# ========================
+# Database
+# ========================
+# PostgreSQL data
+data/postgres/
+data/*.dump
+data/*.backup
+data/*.sql
+
+# Ollama models and cache
+data/ollama/
+
+# Datasets (если не хотите коммитить исходные данные)
+data/datasets/
+
+# ========================
+# Streamlit Frontends
+# ========================
+*/.streamlit/cache/
+*/.streamlit/config.toml
+*/streamlit/cache/
+
+# ========================
+# Backend artifacts
+# ========================
+*/instance/
+*.log
+logs/
+tmp/
+temp/
+
+# ========================
+# IDE / Editors
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ========================
+# OS generated
+# ========================
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+._*
+.*.crswap
+
+# ========================
+# Project-specific exclusions
+# ========================
+# 2nd lab
+backend/.dockerenv
+frontend/.dockerenv
+
+# 3rd lab
+backend_lab3/.dockerenv
+frontend_lab3/.dockerenv
+
+# Data loader artifacts
+data_loader.log
